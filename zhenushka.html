@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дело №1: Жёнушка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#FBEFF2; --wine:#5B1630; --rose:#D9758F; --gold:#B8893B; --ink:#2B1220; --muted:#7A5565; --line:#E9C9D3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blush);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:18px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:0 22px 80px}
+section{padding:56px 0 0}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--wine);margin:0;line-height:1.1}
+h1{font-size:clamp(2.6rem,10vw,4.4rem)}
+h2{font-size:2rem;margin-bottom:20px}
+.hero{padding-top:64px;text-align:center}
+.hero .heart{font-size:2.2rem;color:var(--rose);display:block;margin-bottom:12px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.hero p{max-width:44ch;margin:20px auto 0;color:var(--muted)}
+.rule{height:1px;background:var(--gold);border:0;margin:40px auto 0;width:120px}
+
+.code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px 24px;box-shadow:0 0 0 6px var(--blush),0 0 0 7px var(--gold)}
+.art{padding:18px 0;border-bottom:1px solid var(--line)}
+.art:last-child{border-bottom:0}
+.art b{font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--wine);display:block}
+.art span{color:var(--muted)}
+
+.verdict{background:var(--wine);color:#fff;border-radius:4px;padding:32px 26px;position:relative;overflow:hidden}
+.verdict[hidden]{display:none}
+.verdict:not([hidden]){animation:rise .6s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict h3{font-family:"Cormorant Garamond",serif;font-size:1.9rem;margin:0 0 14px;color:#F6D9E0}
+.verdict p{margin:0 0 12px}
+.stamp{display:inline-block;margin-top:14px;border:3px solid var(--gold);color:#F0CE8A;padding:8px 16px;border-radius:4px;
+  font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.2rem;transform:rotate(-5deg);animation:thud .5s .5s ease-in both}
+@keyframes thud{from{opacity:0;transform:rotate(-5deg) scale(2.2)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+button{font:inherit;font-weight:700;background:var(--wine);color:#fff;border:0;border-radius:4px;padding:16px 28px;cursor:pointer;margin-bottom:24px}
+button:hover{background:#7a1f40}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+footer{text-align:center;padding-top:56px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.4rem;color:var(--wine)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+@media (prefers-reduced-motion:reduce){
+  .hero .heart,.verdict:not([hidden]),.stamp{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <span class="heart" aria-hidden="true">♥</span>
+  <h1>Жёнушка, сегодня твой первый учебный день</h1>
+  <p>Учёба на юриста начинается прямо из дома: с любимой кружкой, уютным местом и мужем, который сегодня особенно тобой гордится.</p>
+  <hr class="rule">
+</section>
+
+<section>
+  <h2>Кодекс нашей семьи</h2>
+  <div class="code">
+    <div class="art"><b>Статья 1. О праве на ошибку</b><span>Любая ошибка при учёбе считается опытом и обжалованию не подлежит.</span></div>
+    <div class="art"><b>Статья 2. О праве на отдых</b><span>Перерыв между парами обязателен. Чай, объятия и пять минут тишины гарантированы.</span></div>
+    <div class="art"><b>Статья 3. О тишине во время лекций</b><span>Муж обязуется не шуметь, не отвлекать и вовремя приносить что-нибудь вкусное.</span></div>
+    <div class="art"><b>Статья 4. О поддержке</b><span>Муж верит в тебя безусловно, на каждой паре и на каждой сессии.</span></div>
+    <div class="art"><b>Статья 5. О непонятных темах</b><span>Если какая-то тема окажется сложной, муж всегда рядом и готов перевернуть весь интернет, пока вы вместе не найдёте решение.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Решение по делу</h2>
+  <button id="btn" type="button">Вынести решение</button>
+  <div class="verdict" id="verdict" hidden>
+    <h3>Именем любви постановил:</h3>
+    <p>Признать Жёнушку самой умной, самой красивой и самой упорной студенткой юридического.</p>
+    <p>Обязать её верить в себя, не переживать зря и помнить, что дома её всегда ждут и всегда поддержат.</p>
+    <p>Решение вступает в силу немедленно и действует всю жизнь.</p>
+    <span class="stamp">Утверждено любовью</span>
+  </div>
+</section>
+
+<footer>С любовью, твой муж ♥</footer>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+const btn = document.getElementById("btn");
+const verdict = document.getElementById("verdict");
+const cv = document.getElementById("fx");
+const ctx = cv.getContext("2d");
+let petals = [], running = false;
+
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener("resize", size); size();
+
+function shower(){
+  const colors = ["#D9758F","#5B1630","#F2B5C4","#B8893B"];
+  for (let i = 0; i < 70; i++){
+    petals.push({
+      x: Math.random()*innerWidth, y: -20 - Math.random()*innerHeight*0.5,
+      vx: (Math.random()-0.5)*2, vy: Math.random()*2+1.5,
+      r: Math.random()*8+6, rot: Math.random()*6, vr: (Math.random()-0.5)*0.1,
+      c: colors[i % colors.length], t: Math.random()*6
+    });
+  }
+  if (!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  petals = petals.filter(p => p.y < innerHeight + 30);
+  petals.forEach(p => {
+    p.t += 0.04; p.x += p.vx + Math.sin(p.t)*0.8; p.y += p.vy; p.rot += p.vr;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = p.c; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r/2,0,0,7); ctx.fill();
+    ctx.restore();
+  });
+  if (petals.length) requestAnimationFrame(tick); else running = false;
+}
+
+btn.addEventListener("click", () => {
+  verdict.hidden = false;
+  btn.textContent = "Вынести ещё раз";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) shower();
+});
+</script>
+</body>
+</html>
